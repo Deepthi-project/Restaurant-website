@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie Hub | Restaurant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fffaf3;
+    color: #292522;
+}
+
+header {
+    background: #211c18;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    color: #ff9f36;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 17px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #ff9f36;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    background: #ed8325;
+    color: white;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #c96010;
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.hero {
+    min-height: 530px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ff9f36;
+}
+
+.hero p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: #e9781c;
+}
+
+.about {
+    text-align: center;
+    line-height: 1.9;
+    max-width: 850px;
+    margin: auto;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #00000012;
+    transition: .3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 18px;
+}
+
+.food-info h3 {
+    margin-bottom: 10px;
+}
+
+.food-info p {
+    color: #e9781c;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.food-info button {
+    width: 100%;
+}
+
+.dark-section {
+    background: #211c18;
+    color: white;
+}
+
+.cart-box {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    color: #292522;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-item button {
+    padding: 6px 12px;
+}
+
+.cart-total {
+    font-size: 23px;
+    font-weight: bold;
+    margin: 25px 0;
+    color: #d66c16;
+}
+
+.form-container {
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-container label {
+    font-weight: bold;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 14px;
+}
+
+.form-container p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.form-container a {
+    color: #e9781c;
+    cursor: pointer;
+}
+
+#registerForm {
+    display: none;
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    color: green;
+    font-weight: bold;
+}
+
+footer {
+    background: #211c18;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+}
+
+footer span {
+    color: #ff9f36;
+}
+
+@media(max-width: 700px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">🍽 Foodie Hub</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#cart">Cart 🛒</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+        <a href="#account">Login</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Enjoy Delicious <span>Food</span> Every Day!</h1>
+
+        <p>
+            Welcome to Foodie Hub! Experience delicious food,
+            amazing flavours and unforgettable dining.
+            Order your favourite dishes online today.
+        </p>
+
+        <a href="#menu">
+            <button>Explore Our Menu</button>
+        </a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title">About <span>Our Restaurant</span></h2>
+
+    <div class="about">
+        <p>
+            Foodie Hub is a place where taste meets happiness.
+            We serve freshly prepared food with quality ingredients.
+            Our goal is to provide delicious meals and excellent
+            customer service. Visit us with your family and friends!
+        </p>
+    </div>
+</section>
+
+<!-- FOOD MENU -->
+<section id="menu">
+    <h2 class="section-title">Our Food <span>Menu</span></h2>
+
+    <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- SHOPPING CART -->
+<section class="dark-section" id="cart">
+    <h2 class="section-title">Your <span>Shopping Cart</span></h2>
+
+    <div class="cart-box">
+        <div id="cartItems">
+            Your cart is empty.
+        </div>
+
+        <div class="cart-total" id="total">
+            Total: ₹0
+        </div>
+
+        <button onclick="placeOrder()">
+            Place Your Order
+        </button>
+
+        <p class="message" id="orderMessage"></p>
+    </div>
+</section>
+
+<!-- TABLE BOOKING -->
+<section id="booking">
+    <h2 class="section-title">Book Your <span>Table</span></h2>
+
+    <div class="form-container">
+        <form id="bookingForm">
+
+            <label>Full Name</label>
+            <input type="text" id="bookName"
+                   placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email"
+                   required>
+
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter phone number"
+                   required>
+
+            <label>Booking Date</label>
+            <input type="date" id="bookDate" required>
+
+            <label>Booking Time</label>
+            <input type="time" required>
+
+            <label>Number of Guests</label>
+            <select required>
+                <option value="">Select guests</option>
+                <option>1 Person</option>
+                <option>2 People</option>
+                <option>3 People</option>
+                <option>4 People</option>
+                <option>5 People</option>
+                <option>6 People</option>
+                <option>More than 6</option>
+            </select>
+
+            <button type="submit">Book Table</button>
+        </form>
+
+        <p class="message" id="bookingMessage"></p>
+    </div>
+</section>
+
+<!-- LOGIN AND REGISTRATION -->
+<section class="dark-section" id="account">
+    <h2 class="section-title">Your <span>Account</span></h2>
+
+    <div class="form-container">
+
+        <!-- LOGIN -->
+        <form id="loginForm">
+            <h2 style="text-align:center;margin-bottom:20px">
+                Login
+            </h2>
+
+            <label>Email Address</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword"
+                   placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+
+            <p>
+                Don't have an account?
+                <a onclick="showRegister()">Register Here</a>
+            </p>
+        </form>
+
+        <!-- REGISTER -->
+        <form id="registerForm">
+            <h2 style="text-align:center;margin-bottom:20px">
+                Create Account
+            </h2>
+
+            <label>Full Name</label>
+            <input type="text" id="regName"
+                   placeholder="Enter name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="regEmail"
+                   placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" id="regPassword"
+                   placeholder="Create password"
+                   minlength="6" required>
+
+            <button type="submit">Register</button>
+
+            <p>
+                Already have an account?
+                <a onclick="showLogin()">Login Here</a>
+            </p>
+        </form>
+
+        <p class="message" id="accountMessage"></p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="section-title">Contact <span>Us</span></h2>
+
+    <div class="form-container">
+        <form id="contactForm">
+
+            <label>Your Name</label>
+            <input type="text" placeholder="Your name" required>
+
+            <label>Email</label>
+            <input type="email" placeholder="Your email" required>
+
+            <label>Subject</label>
+            <input type="text" placeholder="Subject" required>
+
+            <label>Your Message</label>
+            <textarea rows="5"
+                placeholder="Write your message..."
+                required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <p class="message" id="contactMessage"></p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2><span>🍽 Foodie Hub</span></h2>
+    <p>Delicious Food | Great Taste | Happy Moments</p>
+    <p>Email: foodies@example.com</p>
+    <p>Phone: +91 98765 43210</p>
+    <p>© 2026 Foodie Hub. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// FOOD MENU DATA
+const foods = [
+    {
+        name: "Chicken Biryani",
+        price: 220,
+        image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500"
+    },
+    {
+        name: "Cheese Pizza",
+        price: 250,
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"
+    },
+    {
+        name: "Veg Burger",
+        price: 120,
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"
+    },
+    {
+        name: "Pasta",
+        price: 180,
+        image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500"
+    },
+    {
+        name: "French Fries",
+        price: 100,
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"
+    },
+    {
+        name: "Chocolate Cake",
+        price: 150,
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"
+    }
+];
+
+// DISPLAY FOOD
+const menuGrid = document.getElementById("menuGrid");
+
+foods.forEach((food, index) => {
+    menuGrid.innerHTML += `
+        <div class="food-card">
+            <img src="${food.image}" alt="${food.name}">
+            <div class="food-info">
+                <h3>${food.name}</h3>
+                <p>₹${food.price}</p>
+                <button onclick="addToCart(${index})">
+                    Add To Cart
+                </button>
+            </div>
+        </div>
+    `;
+});
+
+// SHOPPING CART
+let cart = JSON.parse(localStorage.getItem("foodCart")) || [];
+
+function saveCart() {
+    localStorage.setItem("foodCart", JSON.stringify(cart));
+}
+
+function addToCart(index) {
+    const existing = cart.find(item => item.name === foods[index].name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: foods[index].name,
+            price: foods[index].price,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+    displayCart();
+    alert(foods[index].name + " added to cart!");
+}
+
+function displayCart() {
+    const cartItems = document.getElementById("cartItems");
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "Your cart is empty.";
+    } else {
+        cartItems.innerHTML = "";
+
+        cart.forEach((item, index) => {
+            total += item.price * item.quantity;
+
+            cartItems.innerHTML += `
+                <div class="cart-item">
+                    <div>
+                        <b>${item.name}</b><br>
+                        ₹${item.price} × ${item.quantity}
+                    </div>
+
+                    <div>
+                        <button onclick="changeQuantity(${index}, -1)">−</button>
+                        <button onclick="changeQuantity(${index}, 1)">+</button>
+                        <button onclick="removeItem(${index})">Remove</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById("total").innerText =
+        "Total: ₹" + total;
+}
+
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    saveCart();
+    displayCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    saveCart();
+    displayCart();
+}
+
+function placeOrder() {
+    if (cart.length === 0) {
+        alert("Please add food to your cart first!");
+        return;
+    }
+
+    const orderTotal = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("orderMessage").innerText =
+        "Demo order placed! Total: ₹" + orderTotal;
+
+    cart = [];
+    saveCart();
+    displayCart();
+}
+
+// LOGIN / REGISTER FORM SWITCHING
+function showRegister() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("registerForm").style.display = "block";
+    document.getElementById("accountMessage").innerText = "";
+}
+
+function showLogin() {
+    document.getElementById("registerForm").style.display = "none";
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("accountMessage").innerText = "";
+}
+
+// DEMO REGISTRATION
+document.getElementById("registerForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("regName").value;
+    const email = document.getElementById("regEmail").value;
+    const password = document.getElementById("regPassword").value;
+
+    let users = JSON.parse(localStorage.getItem("foodUsers")) || [];
+
+    if (users.some(user => user.email === email)) {
+        document.getElementById("accountMessage").innerText =
+            "This email is already registered!";
+        return;
+    }
+
+    users.push({name, email, password});
+    localStorage.setItem("foodUsers", JSON.stringify(users));
+
+    document.getElementById("accountMessage").innerText =
+        "Registration successful! Please login.";
+
+    this.reset();
+    showLogin();
+    document.getElementById("accountMessage").innerText =
+        "Registration successful! Please login.";
+});
+
+// DEMO LOGIN
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    let users = JSON.parse(localStorage.getItem("foodUsers")) || [];
+
+    const user = users.find(
+        u => u.email === email && u.password === password
+    );
+
+    document.getElementById("accountMessage").innerText =
+        user ? "Welcome " + user.name + "! Login successful."
+             : "Invalid email or password!";
+});
+
+// TABLE BOOKING
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const selectedDate = document.getElementById("bookDate").value;
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    if (new Date(selectedDate + "T00:00:00") < today) {
+        document.getElementById("bookingMessage").innerText =
+            "Please select a future date.";
+        return;
+    }
+
+    document.getElementById("bookingMessage").innerText =
+        "Your booking request has been submitted!";
+
+    this.reset();
+});
+
+// CONTACT FORM
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    document.getElementById("contactMessage").innerText =
+        "Thank you! Your message has been submitted.";
+
+    this.reset();
+});
+
+// INITIAL DISPLAY
+displayCart();
+
+</script>
+
+</body>
+</html>
